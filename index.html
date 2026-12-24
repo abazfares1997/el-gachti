@@ -26,24 +26,27 @@ nav button.active{color:#24658a;font-weight:bold;background:#eef6fb}
 .item b{display:block;font-size:14px}
 .item small{color:#71808a;font-size:12px}
 .doc{background:#fff;padding:20px;border-radius:10px;border:1px solid #dce4e9;font-size:13px;line-height:1.6;color:#000}
-.doc .brand{text-align:center;border-bottom:2px solid #173b55;padding-bottom:8px;margin-bottom:10px}
+.doc .brand{text-align:center;padding-bottom:6px;margin-bottom:12px}
 .doc .logo{font-size:28px;font-weight:900;letter-spacing:2px;color:#173b55;font-family:Georgia,serif}
 .doc .logo small{display:block;font-size:10px;letter-spacing:3px;color:#24658a}
-.doc .head{display:flex;justify-content:space-between;border-bottom:2px solid #173b55;padding-bottom:8px;margin-bottom:10px}
+.doc .head{display:flex;justify-content:space-between;padding-bottom:8px;margin-bottom:12px}
 .doc .head h2{margin:0;font-size:16px;color:#173b55}
 .doc .meta{text-align:left;font-size:11px}
-.doc .parties{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-.doc .box{border:1px solid #c9d6de;border-radius:6px;padding:7px 9px;background:#f8fbfd}
-.doc .box h3{margin:0 0 4px;font-size:11px;color:#24658a}
-.doc .box p{margin:2px 0;font-size:11px}
+.doc .box{border:1px solid #c9d6de;border-radius:6px;padding:8px 10px;background:#f8fbfd;margin-bottom:12px}
+.doc .box h3{margin:0 0 4px;font-size:11px;color:#24658a;border:0}
+.doc .box p{margin:2px 0;font-size:12px}
 .doc table{width:100%;border-collapse:collapse;font-size:11px;margin:10px 0}
 .doc th{background:#173b55;color:#fff;padding:6px 4px;text-align:right}
 .doc td{border:1px solid #c9d6de;padding:6px 4px}
 .doc tfoot td{font-weight:800;background:#f1f6f9}
-.doc .sign{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;font-size:11px}
-.doc .sign div{border-top:1px dashed #999;padding-top:4px;text-align:center;color:#555}
 @page{size:A5 portrait;margin:8mm}
-@media print{header,nav,.actions{display:none!important}body{background:#fff}.doc{border:0;padding:0}}
+@media print{
+  header,nav,.actions{display:none!important}
+  body{background:#fff;padding:0}
+  .doc{border:0;padding:0}
+  .doc .box{border:1px solid #000}
+  .doc th,.doc td{border:1px solid #000}
+}
 </style>
 </head>
 <body>
@@ -109,18 +112,17 @@ function render(){
       +'<button class="green" onclick="window.print()" style="flex:1">🖨️ طباعة PDF</button>'
       +'<button class="gray" onclick="sendWA()" style="flex:1">💬 واتساب</button>'
       +'</div>'
-      +'<div class="doc"><div class="brand"><div class="logo">EL GACHTI<small>DISTRIBUTION</small></div>'
-      +'<div style="font-size:11px;margin-top:4px">📞 0673957598 · 📍 Ksar Ouargla</div></div>'
+      +'<div class="doc">'
+      +'<div class="brand"><div class="logo">EL GACHTI<small>DISTRIBUTION</small></div></div>'
       +'<div class="head"><div><h2>مذكرة بيع</h2><div style="font-size:10px">Bon de Livraison</div></div>'
       +'<div class="meta"><div>رقم: <b>'+s.bl+'</b></div><div>'+d+'</div></div></div>'
-      +'<div class="parties"><div class="box"><h3>الزبون</h3><p><b>'+s.client+'</b></p><p>'+s.addr+'</p></div>'
-      +'<div class="box"><h3>المورّد</h3><p><b>EL GACHTI</b></p><p>📞 0673957598</p><p>📍 Ksar Ouargla</p></div></div>'
+      +'<div class="box"><h3>الزبون</h3><p><b>'+s.client+'</b></p><p>'+s.addr+'</p></div>'
       +'<table><thead><tr><th>السلعة</th><th>الكمية</th><th>السعر</th><th>المجموع</th></tr></thead>'
       +'<tbody><tr><td>زريعة الڨشطي</td><td>'+s.qty+' كيس</td><td>'+money(s.price)+'</td><td>'+money(s.total)+'</td></tr></tbody>'
       +'<tfoot><tr><td colspan="3" style="text-align:left">الإجمالي</td><td>'+money(s.total)+'</td></tr>'
       +'<tr><td colspan="3" style="text-align:left">المدفوع</td><td>'+money(s.paid)+'</td></tr>'
       +'<tr><td colspan="3" style="text-align:left">الباقي</td><td style="color:'+(rem>0?'#b42318':'#13834b')+'">'+money(rem)+'</td></tr></tfoot></table>'
-      +'<div class="sign"><div>توقيع الزبون</div><div>توقيع المورّد</div></div></div>';
+      +'</div>';
   }
 }
 
