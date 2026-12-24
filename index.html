@@ -6,46 +6,61 @@
 <title>EL GACHTI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,sans-serif;background:#f3f6f8;color:#17212b;padding-bottom:70px}
-header{background:#173b55;color:#fff;padding:14px;text-align:center}
+body{margin:0;font-family:system-ui,sans-serif;background:#fff;color:#000;padding-bottom:70px}
+header{background:#000;color:#fff;padding:12px;text-align:center;border-bottom:2px solid #000}
 header h1{margin:0;font-size:20px}
-header small{font-size:12px;opacity:.9}
+header small{font-size:11px}
 main{padding:12px;max-width:550px;margin:auto}
-.card{background:#fff;padding:14px;border-radius:12px;margin-bottom:10px;border:1px solid #dce4e9}
-h3{margin:0 0 10px;font-size:16px;color:#173b55}
-label{display:block;font-size:13px;font-weight:bold;margin-bottom:4px}
-input{width:100%;padding:10px;margin-bottom:10px;border:1px solid #ccd7de;border-radius:8px;font-size:15px}
-button{background:#24658a;color:#fff;border:0;padding:12px;width:100%;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer}
-button.green{background:#13834b}
-button.gray{background:#e9f0f4;color:#25465a;margin-bottom:8px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #dce4e9}
-nav button{background:none;color:#52616c;border-radius:0;font-size:12px;padding:10px;font-weight:normal}
-nav button.active{color:#24658a;font-weight:bold;background:#eef6fb}
-.item{border-bottom:1px solid #eee;padding:9px 0;cursor:pointer}
+.card{background:#fff;padding:12px;border-radius:8px;margin-bottom:10px;border:1px solid #000}
+h3{margin:0 0 8px;font-size:15px;border-bottom:1px solid #000;padding-bottom:4px}
+label{display:block;font-size:12px;font-weight:bold;margin-bottom:3px}
+input{width:100%;padding:8px;margin-bottom:8px;border:1px solid #000;border-radius:4px;font-size:14px;background:#fff;color:#000}
+button{background:#000;color:#fff;border:1px solid #000;padding:10px;width:100%;border-radius:6px;font-size:14px;font-weight:bold;cursor:pointer}
+button.sec{background:#fff;color:#000}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:2px solid #000}
+nav button{background:none;color:#000;border:0;border-radius:0;font-size:11px;padding:8px;font-weight:normal;border-left:1px solid #000}
+nav button:last-child{border-left:0}
+nav button.active{background:#000;color:#fff;font-weight:bold}
+.item{border-bottom:1px solid #000;padding:7px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
 .item:last-child{border:0}
-.item b{display:block;font-size:14px}
-.item small{color:#71808a;font-size:12px}
-.doc{background:#fff;padding:20px;border-radius:10px;border:1px solid #dce4e9;font-size:13px;line-height:1.6;color:#000}
-.doc .brand{text-align:center;padding-bottom:6px;margin-bottom:12px}
-.doc .logo{font-size:28px;font-weight:900;letter-spacing:2px;color:#173b55;font-family:Georgia,serif}
-.doc .logo small{display:block;font-size:10px;letter-spacing:3px;color:#24658a}
-.doc .head{display:flex;justify-content:space-between;padding-bottom:8px;margin-bottom:12px}
-.doc .head h2{margin:0;font-size:16px;color:#173b55}
+.item b{font-size:13px}
+.item small{font-size:11px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.actions{display:flex;gap:6px;margin-bottom:8px}
+.actions button{flex:1;font-size:12px;padding:8px}
+
+/* ===== مستند المذكرة الأبيض والأسود ===== */
+.doc{background:#fff;padding:18px;border:1px solid #000;font-size:12px;line-height:1.5;color:#000}
+.doc .brand{text-align:center;margin-bottom:10px}
+.doc .logo{font-size:26px;font-weight:900;letter-spacing:2px;font-family:Georgia,serif}
+.doc .logo small{display:block;font-size:10px;letter-spacing:3px;font-weight:normal}
+.doc .head{display:flex;justify-content:space-between;align-items:flex-start;border-top:1px solid #000;border-bottom:1px solid #000;padding:6px 0;margin-bottom:10px}
+.doc .head h2{margin:0;font-size:15px}
 .doc .meta{text-align:left;font-size:11px}
-.doc .box{border:1px solid #c9d6de;border-radius:6px;padding:8px 10px;background:#f8fbfd;margin-bottom:12px}
-.doc .box h3{margin:0 0 4px;font-size:11px;color:#24658a;border:0}
-.doc .box p{margin:2px 0;font-size:12px}
-.doc table{width:100%;border-collapse:collapse;font-size:11px;margin:10px 0}
-.doc th{background:#173b55;color:#fff;padding:6px 4px;text-align:right}
-.doc td{border:1px solid #c9d6de;padding:6px 4px}
-.doc tfoot td{font-weight:800;background:#f1f6f9}
+
+/* معلومات الطرفين بدون إطار */
+.doc .parties{display:flex;justify-content:space-between;gap:15px;margin-bottom:10px;padding:2px 0}
+.doc .party{flex:1;font-size:11px;line-height:1.4}
+.doc .party div{margin-bottom:2px}
+.doc .party b{font-size:12px}
+
+/* الجدول */
+.doc table{width:100%;border-collapse:collapse;font-size:11px;margin:8px 0}
+.doc th,.doc td{border:1px solid #000;padding:4px 5px;text-align:right}
+.doc th{background:#eee;font-weight:bold}
+
+/* الإطارات الصغيرة للحساب الأخير */
+.doc .summary{display:inline-block;width:48%;border:1px solid #000;margin-top:4px;font-size:11px}
+.doc .summary-row{display:flex;justify-content:space-between;border-bottom:1px solid #000;padding:3px 6px}
+.doc .summary-row:last-child{border-bottom:0}
+.doc .summary-row b{font-weight:bold}
+
 @page{size:A5 portrait;margin:8mm}
 @media print{
   header,nav,.actions{display:none!important}
   body{background:#fff;padding:0}
   .doc{border:0;padding:0}
-  .doc .box{border:1px solid #000}
-  .doc th,.doc td{border:1px solid #000}
+  .doc th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
@@ -63,10 +78,18 @@ nav button.active{color:#24658a;font-weight:bold;background:#eef6fb}
 <script>
 var sales=JSON.parse(localStorage.getItem('eg_sales')||'[]');
 var num=parseInt(localStorage.getItem('eg_num')||'52',10);
+var cfg=JSON.parse(localStorage.getItem('eg_cfg')||'null')||{
+  p5:1780, p50:1750, p51:1710
+};
 var tab='home', currentSale=null;
 
-function save(){localStorage.setItem('eg_sales',JSON.stringify(sales));localStorage.setItem('eg_num',num)}
+function save(){
+  localStorage.setItem('eg_sales',JSON.stringify(sales));
+  localStorage.setItem('eg_num',num);
+  localStorage.setItem('eg_cfg',JSON.stringify(cfg));
+}
 function money(n){return (Number(n)||0).toLocaleString('fr-DZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' دج'}
+function priceFor(q){return q>50?cfg.p51:(q>=5?cfg.p50:cfg.p5)}
 
 function go(t){
   tab=t; render();
@@ -83,13 +106,20 @@ function render(){
     app.innerHTML='<div class="card"><h3>ملخص النشاط</h3>'
       +'<div class="item"><span>عدد الفواتير</span><b>'+sales.length+'</b></div>'
       +'<div class="item"><span>إجمالي المبيعات</span><b>'+money(total)+'</b></div>'
-      +'</div><button onclick="go(\'sale\')">＋ إنشاء فاتورة جديدة</button>';
+      +'</div>'
+      +'<div class="card"><h3>تعديل الأسعار (دج)</h3>'
+      +'<label>سعر 1 إلى 4 كيس:</label><input id="p5" type="number" value="'+cfg.p5+'">'
+      +'<label>سعر 5 إلى 50 كيس:</label><input id="p50" type="number" value="'+cfg.p50+'">'
+      +'<label>سعر أكثر من 50 كيس:</label><input id="p51" type="number" value="'+cfg.p51+'">'
+      +'<button onclick="saveCfg()">حفظ الأسعار</button></div>'
+      +'<button onclick="go(\'sale\')">＋ إنشاء فاتورة جديدة</button>';
   }
   else if(tab==='sale'){
     app.innerHTML='<div class="card"><h3>مذكرة بيع جديدة</h3>'
       +'<label>اسم الزبون / المحل:</label><input id="c_name" placeholder="اسم المحل">'
       +'<label>العنوان:</label><input id="c_addr" placeholder="العنوان">'
       +'<label>الكمية (كيس):</label><input id="c_qty" type="number" value="1" min="1">'
+      +'<label>سعر الوحدة (قابل للتعديل):</label><input id="c_price" type="number" value="'+priceFor(1)+'" min="0">'
       +'<label>المدفوع (دج):</label><input id="c_paid" type="number" value="0" min="0">'
       +'<button onclick="saveSale()">حفظ وإنشاء مذكرة</button></div>';
   }
@@ -97,7 +127,7 @@ function render(){
     var html='<div class="card"><h3>الفواتير السابقة</h3>';
     for(var i=sales.length-1;i>=0;i--){
       var s=sales[i];
-      html+='<div class="item" onclick="showSale('+i+')"><b>'+s.bl+' · '+s.client+'</b><small>'+s.qty+' كيس · '+money(s.total)+'</small></div>';
+      html+='<div class="item" onclick="showSale('+i+')"><div><b>'+s.bl+' · '+s.client+'</b><br><small>'+s.qty+' كيس · '+money(s.total)+'</small></div></div>';
     }
     if(!sales.length)html+='<div class="item">لا توجد فواتير بعد</div>';
     html+='</div>';
@@ -107,32 +137,51 @@ function render(){
     var s=currentSale;
     var rem=s.total-s.paid;
     var d=new Date(s.date).toLocaleString('ar-DZ',{dateStyle:'short',timeStyle:'short'});
-    app.innerHTML='<div class="actions" style="display:flex;gap:6px;margin-bottom:10px">'
-      +'<button class="gray" onclick="go(\'list\')" style="flex:1">رجوع</button>'
-      +'<button class="green" onclick="window.print()" style="flex:1">🖨️ طباعة PDF</button>'
-      +'<button class="gray" onclick="sendWA()" style="flex:1">💬 واتساب</button>'
+    app.innerHTML='<div class="actions">'
+      +'<button class="sec" onclick="go(\'list\')">رجوع</button>'
+      +'<button onclick="window.print()">🖨️ طباعة PDF</button>'
+      +'<button class="sec" onclick="sendWA()">💬 واتساب</button>'
       +'</div>'
       +'<div class="doc">'
       +'<div class="brand"><div class="logo">EL GACHTI<small>DISTRIBUTION</small></div></div>'
       +'<div class="head"><div><h2>مذكرة بيع</h2><div style="font-size:10px">Bon de Livraison</div></div>'
       +'<div class="meta"><div>رقم: <b>'+s.bl+'</b></div><div>'+d+'</div></div></div>'
-      +'<div class="box"><h3>الزبون</h3><p><b>'+s.client+'</b></p><p>'+s.addr+'</p></div>'
+      
+      /* الجانبين بدون إطار */
+      +'<div class="parties">'
+      +'<div class="party"><div><b>الزبون:</b> '+s.client+'</div><div><b>العنوان:</b> '+s.addr+'</div></div>'
+      +'<div class="party" style="text-align:left"><div><b>الهاتف:</b> 0673957598</div><div><b>الموقع:</b> Ksar Ouargla</div></div>'
+      +'</div>'
+
       +'<table><thead><tr><th>السلعة</th><th>الكمية</th><th>السعر</th><th>المجموع</th></tr></thead>'
-      +'<tbody><tr><td>زريعة الڨشطي</td><td>'+s.qty+' كيس</td><td>'+money(s.price)+'</td><td>'+money(s.total)+'</td></tr></tbody>'
-      +'<tfoot><tr><td colspan="3" style="text-align:left">الإجمالي</td><td>'+money(s.total)+'</td></tr>'
-      +'<tr><td colspan="3" style="text-align:left">المدفوع</td><td>'+money(s.paid)+'</td></tr>'
-      +'<tr><td colspan="3" style="text-align:left">الباقي</td><td style="color:'+(rem>0?'#b42318':'#13834b')+'">'+money(rem)+'</td></tr></tfoot></table>'
+      +'<tbody><tr><td>زريعة الڨشطي</td><td>'+s.qty+' كيس</td><td>'+money(s.price)+'</td><td>'+money(s.total)+'</td></tr></tbody></table>'
+      
+      /* إطارات الحساب الصغيرة */
+      +'<div class="summary">'
+      +'<div class="summary-row"><span>الإجمالي</span><b>'+money(s.total)+'</b></div>'
+      +'<div class="summary-row"><span>المدفوع</span><b>'+money(s.paid)+'</b></div>'
+      +'<div class="summary-row"><span>الباقي</span><b>'+money(rem)+'</b></div>'
+      +'</div>'
       +'</div>';
   }
+}
+
+function saveCfg(){
+  cfg.p5=parseFloat(document.getElementById('p5').value)||1780;
+  cfg.p50=parseFloat(document.getElementById('p50').value)||1750;
+  cfg.p51=parseFloat(document.getElementById('p51').value)||1710;
+  save();
+  alert('تم حفظ الأسعار');
+  render();
 }
 
 function saveSale(){
   var name=document.getElementById('c_name').value.trim();
   var addr=document.getElementById('c_addr').value.trim();
   var qty=parseInt(document.getElementById('c_qty').value)||1;
+  var price=parseFloat(document.getElementById('c_price').value)||priceFor(qty);
   var paid=parseFloat(document.getElementById('c_paid').value)||0;
   if(!name){alert('اكتب اسم الزبون');return}
-  var price=qty>50?1710:(qty>=5?1750:1780);
   var total=qty*price;
   if(paid>total)paid=total;
   num++;
