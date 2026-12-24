@@ -1,1 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EL GACHTI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#f3f6f8;color:#17212b;padding-bottom:70px}
+header{background:#173b55;color:#fff;padding:14px;text-align:center}
+header h1{margin:0;font-size:20px}
+header small{font-size:12px;opacity:.9}
+main{padding:12px;max-width:550px;margin:auto}
+.card{background:#fff;padding:14px;border-radius:12px;margin-bottom:10px;border:1px solid #dce4e9}
+h3{margin:0 0 10px;font-size:16px;color:#173b55}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:4px}
+input{width:100%;padding:10px;margin-bottom:10px;border:1px solid #ccd7de;border-radius:8px;font-size:15px}
+button{background:#24658a;color:#fff;border:0;padding:12px;width:100%;border-radius:10px;font-size:15px;font-weight:bold;cursor:pointer}
+button.green{background:#13834b}
+button.gray{background:#e9f0f4;color:#25465a;margin-bottom:8px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #dce4e9}
+nav button{background:none;color:#52616c;border-radius:0;font-size:12px;padding:10px;font-weight:normal}
+nav button.active{color:#24658a;font-weight:bold;background:#eef6fb}
+.item{border-bottom:1px solid #eee;padding:9px 0;cursor:pointer}
+.item:last-child{border:0}
+.item b{display:block;font-size:14px}
+.item small{color:#71808a;font-size:12px}
+.doc{background:#fff;padding:20px;border-radius:10px;border:1px solid #dce4e9;font-size:13px;line-height:1.6;color:#000}
+.doc .brand{text-align:center;border-bottom:2px solid #173b55;padding-bottom:8px;margin-bottom:10px}
+.doc .logo{font-size:28px;font-weight:900;letter-spacing:2px;color:#173b55;font-family:Georgia,serif}
+.doc .logo small{display:block;font-size:10px;letter-spacing:3px;color:#24658a}
+.doc .head{display:flex;justify-content:space-between;border-bottom:2px solid #173b55;padding-bottom:8px;margin-bottom:10px}
+.doc .head h2{margin:0;font-size:16px;color:#173b55}
+.doc .meta{text-align:left;font-size:11px}
+.doc .parties{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.doc .box{border:1px solid #c9d6de;border-radius:6px;padding:7px 9px;background:#f8fbfd}
+.doc .box h3{margin:0 0 4px;font-size:11px;color:#24658a}
+.doc .box p{margin:2px 0;font-size:11px}
+.doc table{width:100%;border-collapse:collapse;font-size:11px;margin:10px 0}
+.doc th{background:#173b55;color:#fff;padding:6px 4px;text-align:right}
+.doc td{border:1px solid #c9d6de;padding:6px 4px}
+.doc tfoot td{font-weight:800;background:#f1f6f9}
+.doc .sign{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;font-size:11px}
+.doc .sign div{border-top:1px dashed #999;padding-top:4px;text-align:center;color:#555}
+@page{size:A5 portrait;margin:8mm}
+@media print{header,nav,.actions{display:none!important}body{background:#fff}.doc{border:0;padding:0}}
+</style>
+</head>
+<body>
+<header>
+  <h1>EL GACHTI</h1>
+  <small>Distribution · Ksar Ouargla · 0673957598</small>
+</header>
+<main id="app"></main>
+<nav>
+  <button id="nb-home" class="active" onclick="go('home')">⌂<br>الرئيسية</button>
+  <button id="nb-sale" onclick="go('sale')">＋<br>فاتورة</button>
+  <button id="nb-list" onclick="go('list')">▤<br>الفواتير</button>
+</nav>
+<script>
+var sales=JSON.parse(localStorage.getItem('eg_sales')||'[]');
+var num=parseInt(localStorage.getItem('eg_num')||'52',10);
+var tab='home', currentSale=null;
 
+function save(){localStorage.setItem('eg_sales',JSON.stringify(sales));localStorage.setItem('eg_num',num)}
+function money(n){return (Number(n)||0).toLocaleString('fr-DZ',{minimumFractionDigits:2,maximumFractionDigits:2})+' دج'}
+
+function go(t){
+  tab=t; render();
+  document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('active')});
+  var btn=document.getElementById('nb-'+t);
+  if(btn)btn.classList.add('active');
+}
+
+function render(){
+  var app=document.getElementById('app');
+  if(tab==='home'){
+    var total=0;
+    for(var i=0;i<sales.length;i++)total+=sales[i].total;
+    app.innerHTML='<div class="card"><h3>ملخص النشاط</h3>'
+      +'<div class="item"><span>عدد الفواتير</span><b>'+sales.length+'</b></div>'
+      +'<div class="item"><span>إجمالي المبيعات</span><b>'+money(total)+'</b></div>'
+      +'</div><button onclick="go(\'sale\')">＋ إنشاء فاتورة جديدة</button>';
+  }
+  else if(tab==='sale'){
+    app.innerHTML='<div class="card"><h3>مذكرة بيع جديدة</h3>'
+      +'<label>اسم الزبون / المحل:</label><input id="c_name" placeholder="اسم المحل">'
+      +'<label>العنوان:</label><input id="c_addr" placeholder="العنوان">'
+      +'<label>الكمية (كيس):</label><input id="c_qty" type="number" value="1" min="1">'
+      +'<label>المدفوع (دج):</label><input id="c_paid" type="number" value="0" min="0">'
+      +'<button onclick="saveSale()">حفظ وإنشاء مذكرة</button></div>';
+  }
+  else if(tab==='list'){
+    var html='<div class="card"><h3>الفواتير السابقة</h3>';
+    for(var i=sales.length-1;i>=0;i--){
+      var s=sales[i];
+      html+='<div class="item" onclick="showSale('+i+')"><b>'+s.bl+' · '+s.client+'</b><small>'+s.qty+' كيس · '+money(s.total)+'</small></div>';
+    }
+    if(!sales.length)html+='<div class="item">لا توجد فواتير بعد</div>';
+    html+='</div>';
+    app.innerHTML=html;
+  }
+  else if(tab==='doc'){
+    var s=currentSale;
+    var rem=s.total-s.paid;
+    var d=new Date(s.date).toLocaleString('ar-DZ',{dateStyle:'short',timeStyle:'short'});
+    app.innerHTML='<div class="actions" style="display:flex;gap:6px;margin-bottom:10px">'
+      +'<button class="gray" onclick="go(\'list\')" style="flex:1">رجوع</button>'
+      +'<button class="green" onclick="window.print()" style="flex:1">🖨️ طباعة PDF</button>'
+      +'<button class="gray" onclick="sendWA()" style="flex:1">💬 واتساب</button>'
+      +'</div>'
+      +'<div class="doc"><div class="brand"><div class="logo">EL GACHTI<small>DISTRIBUTION</small></div>'
+      +'<div style="font-size:11px;margin-top:4px">📞 0673957598 · 📍 Ksar Ouargla</div></div>'
+      +'<div class="head"><div><h2>مذكرة بيع</h2><div style="font-size:10px">Bon de Livraison</div></div>'
+      +'<div class="meta"><div>رقم: <b>'+s.bl+'</b></div><div>'+d+'</div></div></div>'
+      +'<div class="parties"><div class="box"><h3>الزبون</h3><p><b>'+s.client+'</b></p><p>'+s.addr+'</p></div>'
+      +'<div class="box"><h3>المورّد</h3><p><b>EL GACHTI</b></p><p>📞 0673957598</p><p>📍 Ksar Ouargla</p></div></div>'
+      +'<table><thead><tr><th>السلعة</th><th>الكمية</th><th>السعر</th><th>المجموع</th></tr></thead>'
+      +'<tbody><tr><td>زريعة الڨشطي</td><td>'+s.qty+' كيس</td><td>'+money(s.price)+'</td><td>'+money(s.total)+'</td></tr></tbody>'
+      +'<tfoot><tr><td colspan="3" style="text-align:left">الإجمالي</td><td>'+money(s.total)+'</td></tr>'
+      +'<tr><td colspan="3" style="text-align:left">المدفوع</td><td>'+money(s.paid)+'</td></tr>'
+      +'<tr><td colspan="3" style="text-align:left">الباقي</td><td style="color:'+(rem>0?'#b42318':'#13834b')+'">'+money(rem)+'</td></tr></tfoot></table>'
+      +'<div class="sign"><div>توقيع الزبون</div><div>توقيع المورّد</div></div></div>';
+  }
+}
+
+function saveSale(){
+  var name=document.getElementById('c_name').value.trim();
+  var addr=document.getElementById('c_addr').value.trim();
+  var qty=parseInt(document.getElementById('c_qty').value)||1;
+  var paid=parseFloat(document.getElementById('c_paid').value)||0;
+  if(!name){alert('اكتب اسم الزبون');return}
+  var price=qty>50?1710:(qty>=5?1750:1780);
+  var total=qty*price;
+  if(paid>total)paid=total;
+  num++;
+  var s={bl:'BL-'+String(num).padStart(4,'0'),client:name,addr:addr||'—',qty:qty,price:price,total:total,paid:paid,date:new Date().toISOString()};
+  sales.push(s);
+  save();
+  currentSale=s;
+  go('doc');
+}
+
+function showSale(i){currentSale=sales[i];go('doc')}
+
+function sendWA(){
+  var s=currentSale;
+  var t='مذكرة بيع - EL GACHTI\nرقم: '+s.bl+'\nالزبون: '+s.client+'\nالعنوان: '+s.addr+'\nالسلعة: زريعة الڨشطي\nالكمية: '+s.qty+' كيس\nسعر الوحدة: '+money(s.price)+'\nالإجمالي: '+money(s.total)+'\nالمدفوع: '+money(s.paid)+'\nالباقي: '+money(s.total-s.paid);
+  window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
+}
+
+render();
+</script>
+</body>
+</html>
